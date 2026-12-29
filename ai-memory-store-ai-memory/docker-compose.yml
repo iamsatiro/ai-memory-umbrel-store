@@ -15,7 +15,11 @@ services:
       RUST_LOG: ai_memory=info,ai_memory_store=info,ai_memory_wiki=info,ai_memory_mcp=info,tracing_appender=warn
       AI_MEMORY_DATA_DIR: /data
       AI_MEMORY_BIND: 0.0.0.0:49374
-      AI_MEMORY_AUTH_TOKEN: ${APP_PASSWORD}
+      AI_MEMORY_AUTH_TOKEN: ${APP_AI_MEMORY_BEARER_TOKEN}
+      AI_MEMORY_AUTH__ROOT_USERNAME: ai-memory
+      AI_MEMORY_AUTH__INITIAL_ROOT_PASSWORD: ${APP_PASSWORD}
+      AI_MEMORY_AUTH__TOKEN_PEPPER: ${APP_AI_MEMORY_TOKEN_PEPPER}
+      AI_MEMORY_ALLOW_INSECURE_HUMAN_AUTH: "true"
       AI_MEMORY_ALLOWED_HOSTS: "${DEVICE_DOMAIN_NAME},${DEVICE_HOSTNAME},localhost,127.0.0.1,::1,ai-memory-store-ai-memory_server_1"
     volumes:
       - ${APP_DATA_DIR}/data/ai-memory:/data
