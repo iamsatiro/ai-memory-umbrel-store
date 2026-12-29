@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  app_proxy:
+    environment:
+      APP_HOST: ai-memory-store-ai-memory_server_1
+      APP_PORT: 49374
+
+  server:
+    image: akitaonrails/ai-memory:3.8.4@sha256:d9ab7c0534542f47e182e530642dad0b6331ade13da0d2f2d1db3420a314c767
+    user: "1000:1000"
+    restart: on-failure
+    stop_grace_period: 30s
+    environment:
+      RUST_LOG: ai_memory=info,ai_memory_store=info,ai_memory_wiki=info,ai_memory_mcp=info,tracing_appender=warn
+      AI_MEMORY_DATA_DIR: /data
+      AI_MEMORY_BIND: 0.0.0.0:49374
+      AI_MEMORY_AUTH_TOKEN: ${APP_PASSWORD}
+      AI_MEMORY_ALLOWED_HOSTS: "${DEVICE_DOMAIN_NAME},${DEVICE_HOSTNAME},localhost,127.0.0.1,::1,ai-memory-store-ai-memory_server_1"
+    volumes:
+      - ${APP_DATA_DIR}/data/ai-memory:/data
+    ports:
+      - "49374:49374"
