@@ -1,0 +1,59 @@
+manifestVersion: 1
+id: ai-memory-store-ai-memory
+storage:
+  dataRoot: data
+environment:
+  - name: AI_MEMORY_ALLOWED_HOSTS
+    services:
+      - server
+    note: Comma-separated hostnames and IPs allowed in HTTP Host headers (include LAN IP, Tailscale IP, and Tailscale hostname).
+  - name: AI_MEMORY_LLM_PROVIDER
+    services:
+      - server
+    note: "Optional LLM provider for consolidation (anthropic, openai, gemini, openai-compat, opencode). Leave blank for pure local FTS5 mode."
+  - name: AI_MEMORY_LLM_MODEL
+    services:
+      - server
+    note: Optional LLM model override when AI_MEMORY_LLM_PROVIDER is set.
+  - name: AI_MEMORY_LLM_BASE_URL
+    services:
+      - server
+    note: Optional custom base URL (for OpenRouter, Ollama, or OpenAI-compatible endpoints).
+category: ai
+name: AI Memory
+version: "3.8.4"
+tagline: Git-backed long-term memory MCP server for AI coding agents
+description: >-
+  ai-memory is an open-source long-term memory system for AI coding CLIs
+  (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity, and more).
+  It stores memories as a git-backed markdown wiki with an FTS5, entity, and
+  graph index on top — working out of the box with zero LLM calls required.
+
+
+  Connect MCP clients directly on port 49374 using the Bearer token shown as
+  this app's password (AI_MEMORY_AUTH_TOKEN):
+
+  - MCP endpoint: http://<umbrel-host-or-ip>:49374/mcp
+
+  - Web wiki UI: opens on port 9374 (/web) using username "ai-memory" and the
+    same password.
+
+
+  If you connect via a LAN IP, Tailscale IP, or MagicDNS hostname, ensure it
+  is listed in AI_MEMORY_ALLOWED_HOSTS in this app's settings.
+releaseNotes: ""
+developer: Fabio Akita
+website: https://github.com/akitaonrails/ai-memory
+dependencies: []
+repo: https://github.com/akitaonrails/ai-memory
+support: https://github.com/akitaonrails/ai-memory/issues
+port: 9374
+icon: https://raw.githubusercontent.com/akitaonrails/ai-memory/main/docs/logo.png
+gallery:
+  - https://raw.githubusercontent.com/akitaonrails/ai-memory/main/docs/web-projects-home.png
+  - https://raw.githubusercontent.com/akitaonrails/ai-memory/main/docs/web-project-view.png
+path: "/web"
+defaultUsername: "ai-memory"
+deterministicPassword: true
+submitter: iamsatiro
+submission: https://github.com/iamsatiro/ai-memory-umbrel-store
