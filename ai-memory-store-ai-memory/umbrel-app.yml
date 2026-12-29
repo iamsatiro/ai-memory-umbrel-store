@@ -3,6 +3,10 @@ id: ai-memory-store-ai-memory
 storage:
   dataRoot: data
 environment:
+  - name: AI_MEMORY_AUTH_TOKEN
+    services:
+      - server
+    note: Bearer token required by MCP clients and hooks on port 49374. Leave blank to keep the auto-derived device token.
   - name: AI_MEMORY_ALLOWED_HOSTS
     services:
       - server
@@ -21,7 +25,7 @@ environment:
     note: Optional custom base URL (for OpenRouter, Ollama, or OpenAI-compatible endpoints).
 category: ai
 name: AI Memory
-version: "3.8.4"
+version: "3.8.4-1"
 tagline: Git-backed long-term memory MCP server for AI coding agents
 description: >-
   ai-memory is an open-source long-term memory system for AI coding CLIs
@@ -30,18 +34,25 @@ description: >-
   graph index on top — working out of the box with zero LLM calls required.
 
 
-  Connect MCP clients directly on port 49374 using the Bearer token shown as
-  this app's password (AI_MEMORY_AUTH_TOKEN):
+  Web wiki UI (/web on port 9374):
 
-  - MCP endpoint: http://<umbrel-host-or-ip>:49374/mcp
+  - Sign in at /web/login with username "ai-memory" and the password shown by
+    Umbrel (you will be prompted to set a new 12+ character password on first
+    sign-in).
 
-  - Web wiki UI: opens on port 9374 (/web) using username "ai-memory" and the
-    same password.
+
+  MCP & Hooks (port 49374):
+
+  - Connect clients directly to http://<umbrel-host-or-ip>:49374/mcp using
+    Authorization: Bearer <AI_MEMORY_AUTH_TOKEN>.
 
 
   If you connect via a LAN IP, Tailscale IP, or MagicDNS hostname, ensure it
   is listed in AI_MEMORY_ALLOWED_HOSTS in this app's settings.
-releaseNotes: ""
+releaseNotes: >-
+  Enable the built-in HTML login page (/web/login) for browser access and
+  separate the web login password from the MCP Bearer token
+  (AI_MEMORY_AUTH_TOKEN).
 developer: Fabio Akita
 website: https://github.com/akitaonrails/ai-memory
 dependencies: []
